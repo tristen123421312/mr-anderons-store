@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Anderson's Store</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f2f2f2;
+    }
+    header {
+        background-color: #004080;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+    header nav a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    header nav a:hover {
+        text-decoration: underline;
+    }
+    main {
+        padding: 20px;
+        text-align: center;
+    }
+    footer {
+        background-color: #004080;
+        color: white;
+        text-align: center;
+        padding: 10px;
+    }
+    .section {
+        display: none;
+    }
+    .section.active {
+        display: block;
+    }
+    .products {
+        list-style-type: none;
+        padding: 0;
+    }
+    .products li {
+        background-color: white;
+        margin: 10px auto;
+        padding: 15px;
+        width: 300px;
+        border-radius: 5px;
+    }
+    form input, form textarea, form button {
+        display: block;
+        margin: 10px auto;
+        padding: 8px;
+        width: 80%;
+        max-width: 400px;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Mr. Anderson's Store</h1>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('products')">Products</a>
+        <a onclick="showSection('about')">About</a>
+        <a onclick="showSection('contact')">Contact</a>
+        <a onclick="showSection('cart')">Cart</a>
+    </nav>
+</header>
+<main>
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <h2>Welcome to Mr. Anderson's Store!</h2>
+        <p>Your one-stop shop for all sporting goods.</p>
+        <img src="https://via.placeholder.com/600x300?text=Sports+Store" alt="Sports Store">
+    </div>
+
+    <!-- Products Section -->
+    <div id="products" class="section">
+        <h2>Our Products</h2>
+        <ul class="products">
+            <li>Basketball - $29.99</li>
+            <li>Soccer Ball - $24.99</li>
+            <li>Tennis Racket - $89.99</li>
+            <li>Running Shoes - $59.99</li>
+            <li>Baseball Glove - $49.99</li>
+        </ul>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+        <h2>About Us</h2>
+        <p>Mr. Anderson's Store has been serving the community with quality sporting goods for over 20 years. We pride ourselves on offering the best products and customer service.</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" id="name" placeholder="Name">
+            <input type="email" id="email" placeholder="Email">
+            <textarea id="message" placeholder="Message"></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <!-- Cart Section -->
+    <div id="cart" class="section">
+        <h2>Your Cart</h2>
+        <p>Your cart is currently empty.</p>
+    </div>
+</main>
+<footer>
+    <p>&copy; 2025 Mr. Anderson's Store</p>
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+    }
+</script>
+</body>
+</html>
